@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Búsqueda de corazones 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at bottom, #150a30 0%, #090012 100%);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      user-select: none;
+      cursor: crosshair;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+      color: #ff9add;
+      text-shadow: 0 0 15px #ff5dc4, 0 0 25px #ff8ed6;
+      position: relative;
+      z-index: 2;
+      font-size: 1.8rem;
+    }
+
+    .corazon {
+      position: absolute;
+      font-size: 2rem;
+      color: #ff66b3aa;
+      cursor: pointer;
+      transition: transform 0.3s, opacity 0.3s;
+      opacity: 0.7;
+      z-index: 2;
+    }
+
+    .corazon:hover {
+      transform: scale(1.5);
+      opacity: 1;
+      text-shadow: 0 0 15px #ff99cc, 0 0 30px #ff66cc;
+    }
+
+    #mensaje {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 15px 25px;
+      border-radius: 20px;
+      font-size: 1.1rem;
+      text-align: center;
+      box-shadow: 0 0 15px #ff80bf;
+      display: none;
+      z-index: 3;
+      animation: fadeIn 0.5s ease;
+    }
+
+    #final {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      font-size: 2rem;
+      color: #fff;
+      text-shadow: 0 0 25px #ff33aa, 0 0 50px #ff77cc;
+      display: none;
+      animation: aparecer 2s ease forwards;
+      z-index: 3;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translate(-50%, -40%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fondo"></canvas>
+
+  <h1>💖 Encuentra todos los corazones escondidos 💖</h1>
+  <div id="mensaje"></div>
+  <div id="final">🌹 Has encontrado todos los corazones<br><br><b>Te amo mushisisisisimom mi pechocha lindam 💖</b></div>
+
+  <script>
+    // 🌠 Fondo animado de estrellas
+    const canvas = document.getElementById("fondo");
+    const ctx = canvas.getContext("2d");
+    let w, h, estrellas = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      estrellas = Array(150).fill().map(() => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.5,
+        d: Math.random() * 0.5
+      }));
+    }
+
+    function animarFondo() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#ffffff";
+      estrellas.forEach(e => {
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        ctx.fill();
+        e.y += e.d;
+        if (e.y > h) e.y = 0;
+      });
+      requestAnimationFrame(animarFondo);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    animarFondo();
+
+    // 💞 Corazones interactivos
+    const mensajes = [
+      "Cada corazón guarda una razón por la que te amo 💞",
+      "Tu sonrisa ilumina incluso los dias mas apahados 🌈",
+      "Eres la razón por la que quiero ser mejor💫",
+      "Desde que llegaste, mi mundo es musho más bonito 🌹",
+      "Tu amor es mi razon de felicidad 💎"
+    ];
+
+    const total = mensajes.length;
+    let encontrados = 0;
+    const body = document.body;
+    const mensajeDiv = document.getElementById("mensaje");
+    const finalDiv = document.getElementById("final");
+
+    mensajes.forEach((_, i) => {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.innerHTML = "💖";
+      corazon.style.top = Math.random() * 80 + "%";
+      corazon.style.left = Math.random() * 90 + "%";
+
+      corazon.addEventListener("click", () => {
+        mensajeDiv.innerText = mensajes[i];
+        mensajeDiv.style.display = "block";
+        corazon.style.display = "none";
+        encontrados++;
+        if (encontrados === total) {
+          setTimeout(() => {
+            mensajeDiv.style.display = "none";
+            finalDiv.style.display = "block";
+          }, 1500);
+        }
+      });
+
+      body.appendChild(corazon);
+    });
+  </script>
+</body>
+</html>
